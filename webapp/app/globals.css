@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Surfaces */
+  --color-bg: #0a0e14;
+  --color-panel: #111722;
+  --color-panel-2: #161d2b;
+  --color-elevated: #1b2333;
+  --color-line: #232c3d;
+  --color-line-strong: #2f3a50;
+
+  /* Ink */
+  --color-ink: #e6eaf2;
+  --color-ink-2: #a3adbf;
+  --color-ink-3: #6f7a8f;
+
+  /* Brand */
+  --color-terraform: #8b5cf6;
+  --color-terragrunt: #14b8a6;
+  --color-aws: #ff9900;
+  --color-azure: #3b9cff;
+  --color-github: #e6eaf2;
+
+  /* Lifecycle stage colors – visually distinct */
+  --color-design: #a78bfa; /* violet */
+  --color-plan: #38bdf8; /* sky */
+  --color-security: #fb7185; /* rose */
+  --color-deploy: #34d399; /* emerald */
+
+  /* Status (reserved; always paired with icon + label) */
+  --color-good: #0aac23;
+  --color-warn: #fbb315;
+  --color-serious: #f18a59;
+  --color-critical: #dc3c3d;
+
+  /* Chart series (validated against panel surface, dark mode) */
+  --color-series-1: #338ced;
+  --color-series-2: #e76624;
+  --color-series-3: #00a888;
+
+  --animate-dash: dash 1.2s linear infinite;
+  --animate-pulse-ring: pulse-ring 2s ease-out infinite;
+
+  @keyframes dash {
+    to {
+      stroke-dashoffset: -16;
+    }
+  }
+  @keyframes pulse-ring {
+    0% {
+      box-shadow: 0 0 0 0 rgb(56 189 248 / 0.45);
+    }
+    100% {
+      box-shadow: 0 0 0 12px rgb(56 189 248 / 0);
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: rgb(139 92 246 / 0.35);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-plan);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+}
+
+@layer components {
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .glow-terraform {
+    background: radial-gradient(600px circle at 0% 0%, rgb(139 92 246 / 0.16), transparent 60%),
+      radial-gradient(500px circle at 100% 0%, rgb(20 184 166 / 0.12), transparent 60%);
+  }
+}
+
+/* Syntax tokens */
+.tok-com { color: #6b7894; font-style: italic; }
+.tok-str { color: #a5e3a1; }
+.tok-num { color: #f5b97a; }
+.tok-kw { color: #c4a5ff; font-weight: 500; }
+.tok-fn { color: #7cc7ff; }
+.tok-attr { color: #8bd5ff; }
+.tok-bool { color: #ff9fb3; }
+.tok-interp { color: #ffd479; }
+.tok-flag { color: #f5b97a; }
+.tok-punc { color: #8892a6; }
+.tok-prompt { color: #e6eaf2; font-weight: 600; }
+.tok-err { color: #ff8a8a; }
+.tok-warn { color: #ffd479; }
+.tok-ok { color: #6ee7a8; }
+.tok-add { color: #6ee7a8; }
+.tok-del { color: #ff8a8a; }
+.tok-chg { color: #ffd479; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
