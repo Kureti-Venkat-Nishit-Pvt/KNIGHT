@@ -12,6 +12,7 @@
 ![AWS](https://img.shields.io/badge/AWS-S3-orange?style=for-the-badge&logo=amazonaws)
 ![GitHub](https://img.shields.io/badge/GitHub-KNIGHT-181717?style=for-the-badge&logo=github)
 ![GitHub Actions](https://img.shields.io/badge/GitHub-Actions-2088FF?style=for-the-badge&logo=githubactions)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-KNIGHT_Platform-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://webapp-amber-nine.vercel.app)
 
 ---
 # Pipeline Status

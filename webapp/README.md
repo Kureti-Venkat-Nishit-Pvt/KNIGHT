@@ -1,5 +1,9 @@
 # KNIGHT – Interactive Terraform & DevSecOps Learning Platform
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-KNIGHT_Platform-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://webapp-amber-nine.vercel.app)
+
+**Live site:** https://webapp-amber-nine.vercel.app
+
 A Next.js web application that teaches Terraform, Terragrunt and DevSecOps using
 the KNIGHT repository's **real** infrastructure code. It lives in `webapp/` on the
 `UI` branch and doesn't change anything outside this folder.
